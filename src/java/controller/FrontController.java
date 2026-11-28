@@ -49,7 +49,7 @@ public class FrontController extends HttpServlet {
         response.setContentType("text/html");
 
         // Get the requested action from the request parameters
-        String requestedAction = request.getParameter("Action");
+        String requestedAction = request.getParameter("action");
         HttpSession session = request.getSession();
         AdmitBookStoreDAO dao = new AdmitBookStoreDAO();
         String nextPage = "";
@@ -111,11 +111,11 @@ public class FrontController extends HttpServlet {
             }
 
             this.dispatch(request, response, nextPage);
-        } else if (requestedAction.equals("Checkout")) {
+        } else if (requestedAction.equals("checkout")) {
             // Redirect to the checkout page
             nextPage = "/jsp/checkout.jsp";
             this.dispatch(request, response, nextPage);
-        } else if (requestedAction.equals("Continue")) {
+        } else if (requestedAction.equals("continue")) {
             // Redirect to the titles page
             nextPage = "/jsp/titles.jsp";
             this.dispatch(request, response, nextPage);
